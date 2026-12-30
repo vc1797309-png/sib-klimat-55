@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/sib-klimat-55/"
+title = "СибКлимат 55"
+description = "Многостраничный сайт инженерной компании в Омске: кондиционеры, вентиляция и отопление, калькулятор мощности и ориентировочной сметы, портфолио и заявка на выезд инженера."
+version = "1.0.0"
+id = "artifacts/sib-klimat-55"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/sib-klimat-55/" ]
+localPort = 23289
+
+[services.development]
+run = "pnpm --filter @workspace/sib-klimat-55 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sib-klimat-55", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sib-klimat-55/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23289"
+BASE_PATH = "/sib-klimat-55/"

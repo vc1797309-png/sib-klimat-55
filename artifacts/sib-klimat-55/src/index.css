@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-background: hsl(var(--background)); --color-foreground: hsl(var(--foreground)); --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input)); --color-ring: hsl(var(--ring)); --color-card: hsl(var(--card)); --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary)); --color-primary-foreground: hsl(var(--primary-foreground)); --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground)); --color-muted: hsl(var(--muted)); --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent)); --color-accent-foreground: hsl(var(--accent-foreground)); --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground)); --font-sans: var(--app-font-sans); --font-mono: var(--app-font-mono);
+  --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px); --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px);
+}
+:root {
+  --background: 210 40% 98%; --foreground: 222 47% 11%; --border: 214 27% 89%; --card: 0 0% 100%; --card-foreground: 222 47% 11%;
+  --input: 214 27% 89%; --ring: 217 91% 60%; --primary: 217 91% 60%; --primary-foreground: 0 0% 100%; --secondary: 210 35% 94%;
+  --secondary-foreground: 222 47% 11%; --muted: 210 35% 94%; --muted-foreground: 215 16% 42%; --accent: 24 95% 53%;
+  --accent-foreground: 0 0% 100%; --destructive: 0 72% 51%; --destructive-foreground: 0 0% 100%; --app-font-sans: 'Manrope', sans-serif;
+  --app-font-mono: 'DM Mono', monospace; --app-font-serif: Georgia, serif; --radius: .65rem; --button-outline: rgba(15,23,42,.1);
+  --badge-outline: rgba(15,23,42,.05); --elevate-1: rgba(15,23,42,.03); --elevate-2: rgba(15,23,42,.08);
+  --chart-1: 217 91% 60%; --chart-2: 24 95% 53%; --chart-3: 199 89% 48%; --chart-4: 154 55% 42%; --chart-5: 35 85% 55%;
+}
+.dark {
+  --background: 222 47% 11%; --foreground: 210 40% 98%; --border: 217 25% 27%; --card: 222 40% 14%; --card-foreground: 210 40% 98%;
+  --input: 217 25% 27%; --ring: 217 91% 60%; --primary: 217 91% 60%; --primary-foreground: 0 0% 100%; --secondary: 217 25% 20%;
+  --secondary-foreground: 210 40% 98%; --muted: 217 25% 20%; --muted-foreground: 215 20% 68%; --accent: 24 95% 53%;
+  --accent-foreground: 0 0% 100%; --destructive: 0 62% 45%; --destructive-foreground: 0 0% 100%;
+}
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; }
+}
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--app-font-sans); background: #F8FAFC; }
+::selection { background: #DBEAFE; color: #0F172A; }
+.mono { font-family: var(--app-font-mono); }
+.page-enter { animation: pageIn .42s ease both; }
+@keyframes pageIn { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.blueprint { background-color: #eaf2fc; background-image: linear-gradient(rgba(37,99,235,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.075) 1px, transparent 1px); background-size: 28px 28px; }
+.hero-art { background: radial-gradient(circle at 68% 34%, rgba(255,255,255,.9), transparent 26%), linear-gradient(135deg,#dcecff 0%,#edf4fb 48%,#ffe7d7 100%); }
+.duct { border: 1px solid rgba(37,99,235,.22); background: linear-gradient(145deg,rgba(255,255,255,.9),rgba(214,231,251,.6)); box-shadow: 0 22px 45px rgba(15,23,42,.09), inset 0 1px rgba(255,255,255,.9); }
+.line-flow { stroke-dasharray: 5 7; animation: flow 14s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -120; } }
+.focus-ring:focus-visible { outline: 3px solid rgba(37,99,235,.38); outline-offset: 3px; }
